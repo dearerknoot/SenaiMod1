@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+
+<body>
+    <input id="number1" type="number" placeholder="Digite o primeiro número">
+    <input id="number2" type="number" placeholder="Digite o segundo número"><br>
+
+    <label>Operação:</label><br>
+    <input type="radio" id="soma" name="op" value="soma"> Soma
+    <input type="radio" id="sub" name="op" value="sub"> Subtração
+    <input type="radio" id="mult" name="op" value="mult"> Multiplicação
+    <input type="radio" id="div" name="op" value="div"> Divisão
+    <button onclick="operation()">Enviar</button>
+
+    <div class="hist">
+        <h1>Histórico:</h1>
+    </div>
+    <button onclick="limpar()">Limpar histórico</button>
+    <script>
+
+
+        function operation() {
+            const divHis = document.querySelector('.hist');
+
+
+            let historico = JSON.parse(localStorage.getItem('historico'));
+            if (!Array.isArray(historico)) {
+                historico = [];
+            }
+
+            let somaState = document.getElementById('soma');
+            let subState = document.getElementById('sub');
+            let multState = document.getElementById('mult');
+            let divState = document.getElementById('div');
+            let number1 = document.getElementById('number1').valueAsNumber;
+            let number2 = document.getElementById('number2').valueAsNumber;
+
+            let opString = "";
+            let result;
+            if (isNaN(number1) || isNaN(number2)) {
+                alert('Digite um numero válido')
+            }
+            else if (somaState.checked) {
+                result = number1 + number2;
+                alert(result);
+                opString = `${number1} + ${number2} = ${result}`;
+            } else if (subState.checked) {
+                result = number1 - number2;
+                alert(result);
+                opString = `${number1} - ${number2} = ${result}`;
+            } else if (multState.checked) {
+                result = number1 * number2;
+                alert(result);
+                opString = `${number1} x ${number2} = ${result}`;
+            } else if (divState.checked && number2 != 0) {
+                result = number1 / number2;
+                alert(result);
+                opString = `${number1} / ${number2} = ${result}`;
+            } else if (divState.checked && number2 == 0) {
+                alert('Não pode dividir por 0');
+                return;
+            } else {
+                alert('Selecione uma operação');
+                return;
+            }
+
+
+            historico.push(opString);
+            localStorage.setItem('historico', JSON.stringify(historico));
+
+
+            divHis.innerHTML = "<h1>Histórico:</h1>";
+            historico.forEach(item => {
+                divHis.innerHTML += `<p>${item}</p>`;
+            });
+        }
+
+        window.onload = function () {
+            const divHis = document.querySelector('.hist');
+            let historico = JSON.parse(localStorage.getItem('historico'));
+            if (Array.isArray(historico)) {
+                historico.forEach(item => {
+                    divHis.innerHTML += `<p>${item}</p>`;
+                });
+            }
+        }
+        function limpar() {
+            localStorage.clear();
+            window.location.reload();
+        }
+       
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

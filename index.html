@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="display: flex;">
+        <h1 id="hora"></h1>
+        <h1>:</h1>
+        <h1 id="min"></h1>
+        <h1>:</h1>
+        <h1 id="seg"></h1>
+    </div>
+    <h1 id="msg"></h1>
+    
+</body>
+<script>
+  function update() {
+    const horaBox = document.getElementById('hora');
+    const minBox = document.getElementById('min');
+    const segBox = document.getElementById('seg');
+    const agora = new Date();
+    const msgBox = document.getElementById('msg');
+
+    const horas = agora.getHours();
+    const minutos = agora.getMinutes();
+    const segundos = agora.getSeconds();
+
+    if(horas >= 0 && horas < 12){
+      msgBox.textContent = 'Bom dia edinho!';  
+    }else if(horas >= 12 && horas < 18){
+        msgBox.textContent = 'Boa tarde edinho!';
+    }else{
+        msgBox.textContent = 'Boa noite edinho!'
+    }
+
+    horaBox.textContent = horas.toString().padStart(2, '0');
+    minBox.textContent = minutos.toString().padStart(2, '0');
+    segBox.textContent = segundos.toString().padStart(2, '0');
+}
+
+
+setInterval(update, 1000);
+
+
+update();
+    
+</script>
+</html>
